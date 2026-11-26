@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直线之间的位置关系 · 实验室</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -140px,#e8f7fb 0%,rgba(232,247,251,0) 70%),
+      linear-gradient(180deg,#f7fdff 0%,#f2fafd 46%,#eef7fb 100%);
+    color:#16283a;padding:24px;
+  }
+  .wrap{width:100%;max-width:520px;text-align:center;}
+  h1{
+    font-size:27px;margin:0 0 8px;letter-spacing:1px;
+    background:linear-gradient(92deg,#17b3ad,#2b8cf0 60%,#3b6ef8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:#93a9bb;font-size:12px;letter-spacing:3px;margin-bottom:34px;}
+  a.enter{
+    display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;
+    padding:30px 24px;border:1.5px solid #e2eefb;box-shadow:0 10px 30px rgba(41,92,140,.09);
+    transition:.18s;
+  }
+  a.enter:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(46,123,246,.16);border-color:#b9d7f5;}
+  .ic{font-size:32px;margin-bottom:10px;}
+  .t{font-size:19px;font-weight:800;margin-bottom:6px;color:#2f8f86;}
+  .d{font-size:12.5px;color:#8497a9;line-height:1.7;}
+  .note{margin-top:24px;font-size:12px;color:#93a9bb;line-height:2;}
+  .note code{background:#fff;border:1px solid #dbe8f4;border-radius:5px;padding:1px 6px;color:#5c7488;}
+  .warn{margin-top:12px;font-size:11.5px;color:#b47a25;background:#fffaf1;border:1px solid #f6e3c4;
+    border-radius:10px;padding:8px 12px;display:inline-block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>直线之间的位置关系 · 实验室</h1>
+  <div class="sub">LINES IN THE PLANE</div>
+
+  <a class="enter" href="/teacher">
+    <div class="ic">🧑‍🏫</div>
+    <div class="t">进入教师端</div>
+    <div class="d">需要教师密码（默认 <code>Teacher123</code>）<br>进入后可投二维码让学生扫码上课</div>
+  </a>
+
+  <div class="note">
+    学生不需要密码 —— 链接固定为 <code>/student</code>，可以提前发给学生
+  </div>
+  <div class="warn">
+    学生端页面打开后会等老师上线，老师登录教师端即自动开课；<br>
+    老师退出后，学生端会提示等待，重新登录即可继续。
+  </div>
+</div>
+</body>
+</html>

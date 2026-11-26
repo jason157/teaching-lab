@@ -1,0 +1,110 @@
+/* 转一转：观察角的变化 —— 与教材截图保持一致的独立界面 */
+
+.rotate-modal {
+  position: fixed; inset: 0; z-index: 300; display: none; overflow: auto;
+  padding: 18px 20px 24px;
+  background:
+    radial-gradient(circle at 92% 14%, rgba(185, 224, 236, .75) 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 22%, rgba(185, 224, 236, .6) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 82%, rgba(196, 231, 204, .8) 0 130px, transparent 132px),
+    linear-gradient(180deg, #ebf8fd 0%, #f0fafd 55%, #e9f7f1 100%);
+}
+.rotate-modal.on { display: block; }
+
+.rotate-panel { position: relative; max-width: 1120px; margin: 0 auto; }
+.rotate-close {
+  position: absolute; right: 2px; top: -6px; z-index: 4;
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .9); color: #7f9bad; cursor: pointer;
+  font-size: 22px; line-height: 1; box-shadow: 0 3px 12px rgba(31, 80, 130, .14);
+}
+.rotate-close:hover { color: #d9534f; }
+
+.rotate-head { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 16px 2px; }
+.rotate-step {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: #2e7bf6; color: #fff;
+  font-size: 20px; font-weight: 800;
+  box-shadow: 0 5px 14px rgba(46, 123, 246, .3);
+}
+.rotate-head h2 { margin: 0; font-size: 25px; font-weight: 800; color: #2f6ea8; letter-spacing: .5px; }
+.rotate-head p { margin: 4px 0 0; font-size: 14px; color: #8199ad; }
+
+.rotate-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; align-items: stretch; }
+
+.rotate-stage-card {
+  background: #fff; border: 2px solid #d8e8f4; border-radius: 18px;
+  padding: 15px 18px 18px;
+  box-shadow: 0 10px 30px rgba(41, 92, 140, .10);
+}
+.rotate-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rotate-tag {
+  background: #e5f1fb; color: #2e7bf6; border-radius: 999px;
+  padding: 5px 14px; font-size: 13px; font-weight: 700;
+}
+.rotate-stage-tip { color: #92a7b8; font-size: 12.5px; }
+
+.rotate-canvas {
+  position: relative; width: 100%; aspect-ratio: 800 / 460;
+  border: 1px solid #d9e7f2; border-radius: 14px; overflow: hidden; background: #fff;
+}
+.rotate-canvas svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
+#rotateHandle { cursor: grab; }
+#rotateHandle:active { cursor: grabbing; }
+
+.rotate-angle {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  pointer-events: none; white-space: nowrap;
+  background: #2e7bf6; color: #fff; border-radius: 999px;
+  padding: 7px 15px; font-size: 18px; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(46, 123, 246, .32);
+}
+.rotate-angle.off, #rotateArc.off { display: none; }
+
+.rotate-helper {
+  background: #fff; border: 2px solid #e2edf5; border-radius: 18px;
+  padding: 20px 18px; display: flex; flex-direction: column; align-items: center;
+  box-shadow: 0 10px 30px rgba(41, 92, 140, .10);
+}
+.rotate-helper h3 { margin: 0; font-size: 18px; font-weight: 800; color: #3d6a8f; }
+.rotate-underline { width: 42px; height: 4px; border-radius: 2px; background: #4aa3c7; margin: 8px 0 18px; }
+.rotate-toggle {
+  width: 100%; border: 0; border-radius: 12px; padding: 14px 10px;
+  background: #2f7bf6; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(46, 123, 246, .26);
+}
+.rotate-toggle.off { background: #93a9b9; box-shadow: none; }
+.rotate-tip {
+  width: 100%; margin-top: 16px; padding: 13px 14px;
+  background: #f2faf3; border: 1px solid #dceee1; border-radius: 12px;
+  color: #4f7159; font-size: 13px; line-height: 1.75;
+}
+.rotate-result {
+  width: 100%; margin-top: auto; padding: 16px 10px; text-align: center;
+  background: #fff7e8; border: 1px solid #f1dfba; border-radius: 12px;
+  color: #a1773c;
+}
+.rotate-result span { display: block; font-size: 13px; margin-bottom: 4px; }
+.rotate-result b { font-size: 22px; color: #b06b2a; }
+
+.rotate-caption { margin: 13px 0 0; text-align: center; color: #93a7b6; font-size: 13px; letter-spacing: .2px; }
+
+.rotate-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+.rotate-actions button {
+  border: 0; border-radius: 12px; padding: 14px 8px; color: #fff;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  background: #2f7bf6; box-shadow: 0 6px 16px rgba(46, 123, 246, .26);
+}
+.rotate-actions button:nth-child(2) { background: #f5871f; box-shadow: 0 6px 16px rgba(245, 135, 31, .26); }
+.rotate-actions button.green { background: #4d9a72; box-shadow: 0 6px 16px rgba(77, 154, 114, .24); }
+.rotate-actions button.blue { background: #2f7bf6; }
+.rotate-actions button span { font-size: 17px; margin-right: 5px; }
+.rotate-actions button:hover { filter: brightness(1.05); }
+
+@media (max-width: 900px) {
+  .rotate-body { grid-template-columns: minmax(0, 1fr); }
+  .rotate-helper { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+  .rotate-helper h3, .rotate-underline { width: 100%; }
+  .rotate-toggle, .rotate-tip, .rotate-result { margin-top: 0; flex: 1 1 220px; }
+  .rotate-actions { grid-template-columns: repeat(2, 1fr); }
+}

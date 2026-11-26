@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>直线之间的位置关系 · 学生端</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/rotate.css">
+</head>
+<body>
+
+<div class="offbar" id="offbar">⏸ 老师暂时不在，你的画板还在，等老师回来就能继续交</div>
+
+<div class="gate" id="waitGate">
+  <div class="gpanel">
+    <div class="waitring"></div>
+    <h3 id="waitTitle">课堂还没开始</h3>
+    <p class="gsub" id="waitText">正在等老师打开教师端…<br>页面会自动继续，不用刷新</p>
+    <div class="wsmall" id="waitSmall"></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="mark">≡</div>
+      <div>
+        <h1>直线之间的位置关系 · 学生端</h1>
+        <div class="sub">STUDENT</div>
+      </div>
+    </div>
+    <div class="status">
+      <div class="chip role-student"><span class="dot"></span><span id="myName">学生</span></div>
+      <div class="chip hide-sm" id="linkChip">连接中…</div>
+    </div>
+  </header>
+
+  <div class="workspace">
+
+    <aside class="rail rail-left">
+      <div class="rail-title">课堂操作</div>
+      <button class="pill" id="btnMode"><span class="ico">✏️</span>画直线</button>
+      <button class="pill" id="btnRandom"><span class="ico">🎲</span>随机生成</button>
+      <button class="pill" id="btnRotate"><span class="ico">🔄</span>转一转</button>
+    </aside>
+
+    <div class="stage">
+      <div class="board" id="board">
+      <canvas id="cv"></canvas>
+      <div class="badge" id="workBadge">当前作品：<b id="workName">—</b><i id="workFrom">（老师同步）</i></div>
+      <div class="board-tools">
+        <button class="btool" id="btnPan" title="画笔模式画线；拖动模式可把视野外的部分拖进来看"><span class="ico">✏️</span><span class="t">画笔</span></button>
+        <button class="btool" id="btnColor" title="上色模式：按住画板拖动，划过的格子连续上蓝色（固定蓝色+黑边框）"><span class="ico">🎨</span>上色</button>
+      </div>
+      <div class="hint" id="hint">在画板上按住拖拽，即可画出直线<br>最多 2 条</div>
+      <button class="backgroups" id="btnBackGroups"><span>↩</span>返回分堆</button>
+    </div>
+
+    <div class="classify" id="classify">
+      <div class="frames" id="frames"></div>
+    </div>
+    </div>
+
+    <aside class="rail rail-right">
+      <div class="rail-title">画板工具</div>
+      <button class="pill" id="btnExtend"><span class="ico">↗</span>延长</button>
+      <button class="pill" id="btnRuler"><span class="ico">📐</span>三角尺</button>
+      <div class="rail-divider"></div>
+      <button class="pill primary" id="btnSubmit"><span class="ico">📤</span>交给老师</button>
+      <div class="rail-divider"></div>
+      <button class="pill ghost" id="btnUndo"><span class="ico">↺</span>撤销</button>
+      <button class="pill danger" id="btnClear"><span class="ico">🧹</span>清屏</button>
+      <button class="pill" id="btnFullscreen"><span class="ico">⤢</span>全屏</button>
+    </aside>
+
+  </div>
+
+  <section class="tray" id="myTray" data-board-tray="1">
+    <div class="th">
+      <div class="title">
+        <span class="dot"></span>我的作品
+        <span class="counts">
+          <span class="k">已保存 <b id="myWorkCount">0/5</b> 件</span>
+          <span class="k">拖到画板可自己分类</span>
+        </span>
+      </div>
+    </div>
+    <div class="list" id="myList"></div>
+  </section>
+
+  <div class="foot">
+    <div>提示：交过的作品会出现在下方「我的作品」，拖进画板可自己分类；把画板上的缩略图拖出画板任意位置即可移除；老师同步后也能拖动分堆、画线圈选。</div>
+    <div><code>/student</code> · 链接可提前发给学生，老师在线后自动开课</div>
+  </div>
+</div>
+
+<!-- 转一转：观察角的变化（与教师端同一界面） -->
+<div class="rotate-modal" id="rotateModal" aria-hidden="true">
+  <div class="rotate-panel">
+    <button class="rotate-close" id="btnRotateClose" title="关闭">×</button>
+
+    <header class="rotate-head">
+      <span class="rotate-step">2</span>
+      <div>
+        <h2>转一转，观察角的变化</h2>
+        <p>将两根硬纸条相交，绕交点旋转其中一根。你发现了什么？</p>
+      </div>
+    </header>
+
+    <div class="rotate-body">
+      <section class="rotate-stage-card">
+        <div class="rotate-stage-head">
+          <span class="rotate-tag">旋转实验区</span>
+          <span class="rotate-stage-tip">拖动橙色圆点旋转纸条</span>
+        </div>
+        <div class="rotate-canvas" id="rotateCanvas">
+          <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid meet" id="rotateSvg">
+            <defs>
+              <pattern id="rotateGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dfeaf3" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="stripBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2fbff"/><stop offset="1" stop-color="#cfe7f7"/>
+              </linearGradient>
+              <linearGradient id="stripYellow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#ffe6a0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="800" height="460" fill="url(#rotateGrid)"/>
+            <!-- 蓝色纸条：固定不动的基准边 -->
+            <rect x="205" y="212" width="390" height="34" rx="17" fill="url(#stripBlue)" stroke="#79acd2" stroke-width="2"/>
+            <path d="M 222 220 L 578 220" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+            <!-- 黄色纸条：绕交点旋转，橙色圆点是可以拖动的把手 -->
+            <g id="rotateGroup" transform="rotate(89 400 229)">
+              <rect x="185" y="212" width="430" height="34" rx="17" fill="url(#stripYellow)" stroke="#d6ad52" stroke-width="2"/>
+              <path d="M 205 220 L 595 220" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+              <g id="rotateHandle" style="cursor:grab">
+                <circle cx="590" cy="229" r="19" fill="#f5871f" stroke="#c96d12" stroke-width="2"/>
+                <circle cx="590" cy="229" r="10" fill="#fff4e2" stroke="#d98a35" stroke-width="2"/>
+                <circle cx="590" cy="229" r="4" fill="#f5871f"/>
+              </g>
+            </g>
+            <circle cx="400" cy="229" r="12" fill="#fff" stroke="#2e7bf6" stroke-width="3"/>
+            <circle cx="400" cy="229" r="3.5" fill="#2e7bf6"/>
+            <path id="rotateArc" d="" fill="none" stroke="#2e7bf6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="rotate-angle" id="rotateAngleWrap"><b id="rotateAngleText">89°</b></div>
+        </div>
+      </section>
+
+      <aside class="rotate-helper">
+        <h3>观察小助手</h3>
+        <div class="rotate-underline"></div>
+        <button class="rotate-toggle on" id="btnAngleToggle">● 关闭旋转角度</button>
+        <div class="rotate-tip">
+          操作提示：<br>按住橙色圆点转动纸条，<br>也可以使用下方按钮以 1°<br>为单位精细微调。
+        </div>
+        <div class="rotate-result">
+          <span>现在形成的是</span>
+          <b id="rotateKind">锐角</b>
+        </div>
+      </aside>
+    </div>
+
+    <p class="rotate-caption">纸条每转动一次，交点处角的大小也会随之变化。</p>
+
+    <footer class="rotate-actions">
+      <button id="btnRotLeft"><span>↶</span>向左转 1°</button>
+      <button id="btnRotRight"><span>↷</span>向右转 1°</button>
+      <button id="btnRotSquare" class="green"><span>∟</span>转成直角</button>
+      <button id="btnRotReset" class="blue"><span>↻</span>重新开始</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script type="module" src="/assets/student.js"></script>
+</body>
+</html>

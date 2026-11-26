@@ -1,0 +1,30 @@
+[Unit]
+Description=Teaching Lab - 直线之间的位置关系实验室
+After=network.target
+
+# 部署前请按实际环境替换以下占位符：
+#   <用户>      运行服务的系统用户，例如 teacher
+#   <部署目录>  项目放置的绝对路径，例如 /opt/teaching-lab
+#   <端口>      对外服务端口，例如 8080
+#   <服务器IP>  服务器公网 IP 或域名，例如 1.2.3.4
+[Service]
+Type=simple
+User=<用户>
+Group=<用户>
+WorkingDirectory=<部署目录>
+Environment=NODE_ENV=production
+Environment=PORT=<端口>
+Environment=TRUST_PROXY=0
+Environment=COOKIE_SECURE=0
+Environment=PUBLIC_BASE_URL=http://<服务器IP>:<端口>
+Environment=STUDENT_URL=http://<服务器IP>:<端口>/student
+# 需要开启教师端密码保护时，取消下一行注释并设置密码：
+# Environment=TEACHER_PASSWORD=请设置密码
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
